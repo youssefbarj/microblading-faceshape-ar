@@ -14,63 +14,63 @@ import {
 import { CircleHelp, RotateCcw, CheckCircle2 } from "lucide-react"
 
 /* ------------------------------------------------------------------ */
-/* Data — exact replica of French original, translated to English      */
+/* Data — exact replica of French original, translated to Arabic       */
 /* ------------------------------------------------------------------ */
 
 const FACES = [
   {
     id: "round",
-    name: "Round face",
+    name: "وجه مستدير",
     image: "/images/round-face.webp",
     correctBrow: "thick-angled",
     explanation:
-      "Correct! Round face → thick angled brow because it slims the face.",
+      "صحيح! الوجه المستدير ← حاجب سميك بزاوية لأنه ينحّف الوجه.",
   },
   {
     id: "long",
-    name: "Long face",
+    name: "وجه طويل",
     image: "/images/long-face.jpeg",
     correctBrow: "horizontal-long",
     explanation:
-      "Correct! Long face → horizontal long brow because it widens the face.",
+      "صحيح! الوجه الطويل ← حاجب أفقي طويل لأنه يوسّع الوجه.",
   },
   {
     id: "small-eyes",
-    name: "Small eyes",
+    name: "عينان صغيرتان",
     image: "/images/small-eyes.jpeg",
     correctBrow: "thin-lifted",
     explanation:
-      "Correct! Small eyes → thin lifted brow because it opens the gaze.",
+      "صحيح! العينان الصغيرتان ← حاجب رفيع مرفوع لأنه يفتح النظرة.",
   },
   {
     id: "protruding",
-    name: "Prominent eyes",
+    name: "عينان بارزتان",
     image: "/images/protruding-eyes.jpeg",
     correctBrow: "full-extended",
     explanation:
-      "Correct! Prominent eyes → full extended brow because it balances the gaze.",
+      "صحيح! العينان البارزتان ← حاجب كثيف ممتد لأنه يوازن النظرة.",
   },
 ]
 
 const BROWS = [
   {
     id: "thick-angled",
-    name: "Thick angled brow",
+    name: "حاجب سميك بزاوية",
     image: "/images/thick-angled-brows.jpeg",
   },
   {
     id: "horizontal-long",
-    name: "Horizontal long brow",
+    name: "حاجب أفقي طويل",
     image: "/images/horizontal-long-brows.jpeg",
   },
   {
     id: "thin-lifted",
-    name: "Thin lifted brow",
+    name: "حاجب رفيع مرفوع",
     image: "/images/thin-lifted-brows.jpeg",
   },
   {
     id: "full-extended",
-    name: "Full extended brow",
+    name: "حاجب كثيف ممتد",
     image: "/images/full-extended-brows.jpeg",
   },
 ]
@@ -123,7 +123,7 @@ export default function FaceShapeGame() {
     } else {
       setFeedback((prev) => ({
         ...prev,
-        [faceId]: "Try again! This combination is not optimal.",
+        [faceId]: "حاولي مرة أخرى! هذا التوافق ليس الأمثل.",
       }))
     }
 
@@ -154,17 +154,17 @@ export default function FaceShapeGame() {
         {/* Header */}
         <div className="text-center mb-2 sm:mb-4">
           <h1 className="text-lg sm:text-xl lg:text-2xl font-bold text-purple-900 mb-1 px-2">
-            Morphological Analysis - Mini Game
+            تحليل شكل الوجه - لعبة قصيرة
           </h1>
           <p className="text-xs sm:text-sm text-purple-700 mb-2 px-2">
-            Drag and drop the eyebrow shapes onto the matching face types
+            اسحبي وأفلتي أشكال الحواجب على أنواع الوجوه المناسبة
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 mb-2 px-2">
             <Badge
               variant="secondary"
               className="bg-purple-200 text-purple-800 text-xs sm:text-sm px-3 py-1"
             >
-              Score: {correctCount}/{FACES.length}
+              النقاط: {correctCount}/{FACES.length}
             </Badge>
 
             <Dialog open={guideOpen} onOpenChange={setGuideOpen}>
@@ -174,72 +174,71 @@ export default function FaceShapeGame() {
                   className="bg-gradient-to-r from-purple-600 to-purple-800 hover:from-purple-700 hover:to-purple-900 text-white font-bold shadow-lg animate-pulse border-2 border-purple-300 px-3 py-2 sm:px-6 sm:py-3 text-xs sm:text-sm min-h-[44px] touch-manipulation"
                 >
                   <CircleHelp className="w-4 h-4 mr-1 sm:mr-2" />
-                  GUIDE
+                  الدليل
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-w-[95vw] sm:max-w-2xl mx-2 sm:mx-4 max-h-[85vh] sm:max-h-[90vh] flex flex-col fixed top-64 left-1/2 transform -translate-x-1/2">
                 <DialogHeader className="flex-shrink-0">
                   <DialogTitle className="text-purple-900 text-base sm:text-lg">
-                    Eyebrow Shape Guide
+                    دليل أشكال الحواجب
                   </DialogTitle>
                 </DialogHeader>
                 <div className="flex-1 overflow-y-auto space-y-3 sm:space-y-4 pr-1 sm:pr-2">
                   <p className="text-xs sm:text-sm text-gray-700">
-                    Eyebrow design should be adapted to facial morphology to
-                    balance features:
+                    يجب تكييف تصميم الحاجب مع شكل الوجه لتحقيق التوازن بين الملامح:
                   </p>
                   <div className="grid gap-2 sm:gap-3">
                     <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center p-2 sm:p-3 bg-purple-50 rounded-lg gap-1 sm:gap-0">
                       <span className="font-medium text-purple-900 text-sm">
-                        Round face
+                        وجه مستدير
                       </span>
                       <span className="text-xs sm:text-sm text-purple-700">
-                        → Thick angled brows
+                        ← حواجب سميكة بزاوية
                       </span>
                     </div>
                     <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center p-2 sm:p-3 bg-purple-50 rounded-lg gap-1 sm:gap-0">
                       <span className="font-medium text-purple-900 text-sm">
-                        Long face
+                        وجه طويل
                       </span>
                       <span className="text-xs sm:text-sm text-purple-700">
-                        → Long, low-arched brows
+                        ← حواجب طويلة قليلة التقوّس
                       </span>
                     </div>
                     <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center p-2 sm:p-3 bg-purple-50 rounded-lg gap-1 sm:gap-0">
                       <span className="font-medium text-purple-900 text-sm">
-                        Prominent eyes
+                        عينان بارزتان
                       </span>
                       <span className="text-xs sm:text-sm text-purple-700">
-                        → Full extended brows
+                        ← حواجب كثيفة ممتدة
                       </span>
                     </div>
                     <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center p-2 sm:p-3 bg-purple-50 rounded-lg gap-1 sm:gap-0">
                       <span className="font-medium text-purple-900 text-sm">
-                        Small eyes
+                        عينان صغيرتان
                       </span>
                       <span className="text-xs sm:text-sm text-purple-700">
-                        → Thin lifted brows
+                        ← حواجب رفيعة مرفوعة
                       </span>
                     </div>
                     <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center p-2 sm:p-3 bg-purple-50 rounded-lg gap-1 sm:gap-0">
                       <span className="font-medium text-purple-900 text-sm">
-                        Wide-set eyes / short nose
+                        عينان متباعدتان / أنف قصير
                       </span>
                       <span className="text-xs sm:text-sm text-purple-700">
-                        → Brow heads closer together
+                        ← تقريب رأسَي الحاجبَين
                       </span>
                     </div>
                     <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center p-2 sm:p-3 bg-purple-50 rounded-lg gap-1 sm:gap-0">
                       <span className="font-medium text-purple-900 text-sm">
-                        Long nose
+                        أنف طويل
                       </span>
                       <span className="text-xs sm:text-sm text-purple-700">
-                        → Brow heads further apart
+                        ← تباعد رأسَي الحاجبَين
                       </span>
                     </div>
                   </div>
                   <p className="text-xs text-gray-600 italic">
-                    Use this guide to make the right matches in the game!
+                    استعيني بهذا الدليل لإجراء التوافقات الصحيحة في اللعبة!
                   </p>
                 </div>
               </DialogContent>
@@ -252,7 +251,7 @@ export default function FaceShapeGame() {
               className="border-purple-300 text-purple-700 hover:bg-purple-50 bg-transparent text-xs sm:text-sm min-h-[44px] touch-manipulation px-3 py-2"
             >
               <RotateCcw className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
-              Reset
+              إعادة تعيين
             </Button>
           </div>
         </div>
@@ -262,7 +261,7 @@ export default function FaceShapeGame() {
           {/* Face cards */}
           <div className="lg:col-span-2 space-y-2">
             <h2 className="text-sm sm:text-base lg:text-lg font-semibold text-purple-900 text-center px-2">
-              Face Types
+              أنواع الوجوه
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 px-1 sm:px-0">
               {FACES.map((face) => {
@@ -307,7 +306,7 @@ export default function FaceShapeGame() {
                                 BROWS.find((b) => b.id === matches[face.id])
                                   ?.image
                               }
-                              alt="Matched brow"
+                              alt="الحاجب المختار"
                               className="w-20 h-10 sm:w-24 sm:h-12 lg:w-36 lg:h-18 object-contain bg-white rounded p-1 border border-purple-100 mx-auto"
                             />
                           </div>
@@ -325,7 +324,7 @@ export default function FaceShapeGame() {
                         )}
                         {!matches[face.id] && (
                           <div className="border-2 border-dashed border-purple-300 rounded-lg p-3 sm:p-2 text-center text-purple-500 text-xs min-h-[44px] flex items-center justify-center">
-                            Drop zone
+                            منطقة الإفلات
                           </div>
                         )}
                       </div>
@@ -339,7 +338,7 @@ export default function FaceShapeGame() {
           {/* Brow cards */}
           <div className="space-y-2">
             <h2 className="text-sm sm:text-base lg:text-lg font-semibold text-purple-900 text-center px-2">
-              Eyebrow Shapes
+              أشكال الحواجب
             </h2>
             <div className="flex flex-row lg:flex-col gap-2 overflow-x-auto lg:overflow-x-visible pb-2 lg:pb-0 px-1 sm:px-0">
               {BROWS.map((brow) => {
@@ -367,7 +366,7 @@ export default function FaceShapeGame() {
                             {brow.name}
                           </h3>
                           {isUsed && (
-                            <p className="text-xs text-gray-500 mt-1">Used</p>
+                            <p className="text-xs text-gray-500 mt-1">مستخدم</p>
                           )}
                         </div>
                       </div>
@@ -385,20 +384,19 @@ export default function FaceShapeGame() {
             <DialogHeader>
               <DialogTitle className="text-center text-purple-900 text-lg sm:text-xl">
                 {correctCount === FACES.length
-                  ? "Perfect!"
-                  : "Exercise complete!"}
+                  ? "ممتاز!"
+                  : "اكتمل التمرين!"}
               </DialogTitle>
             </DialogHeader>
             <div className="text-center space-y-4">
               <div className="bg-gradient-to-r from-purple-500 to-purple-600 text-white p-4 sm:p-6 rounded-lg">
                 <p className="text-base sm:text-lg mb-2">
-                  You got{" "}
-                  <span className="font-bold">{correctCount}</span> correct
-                  answers out of {FACES.length}
+                  حصلتِ على{" "}
+                  <span className="font-bold">{correctCount}</span> إجابات صحيحة من أصل {FACES.length}
                 </p>
                 {correctCount === FACES.length && (
                   <p className="text-xs sm:text-sm opacity-90">
-                    Excellent work! You have mastered morphological analysis.
+                    عمل رائع! لقد أتقنتِ تحليل شكل الوجه.
                   </p>
                 )}
               </div>
@@ -408,7 +406,7 @@ export default function FaceShapeGame() {
                 className="bg-purple-600 hover:bg-purple-700 text-white min-h-[44px] touch-manipulation px-6 py-3"
               >
                 <RotateCcw className="w-4 h-4 mr-2" />
-                Reset
+                إعادة تعيين
               </Button>
             </div>
           </DialogContent>

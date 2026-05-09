@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
+import { Tajawal } from "next/font/google";
 import "./globals.css";
 
+const tajawal = Tajawal({
+  subsets: ["arabic"],
+  weight: ["400", "500", "700", "800"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Morphological Analysis - Mini Game",
-  description: "Drag and drop the eyebrow shapes onto the matching face types",
+  title: "ميكروبليدنغ — تحليل شكل الوجه",
+  description: "اسحبي وأفلتي أشكال الحواجب على أنواع الوجوه المناسبة",
 };
 
 export default function RootLayout({
@@ -12,8 +19,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="min-h-screen antialiased">{children}</body>
+    <html lang="ar" dir="rtl">
+      <body className={`${tajawal.className} min-h-screen antialiased`}>{children}</body>
     </html>
   );
 }
